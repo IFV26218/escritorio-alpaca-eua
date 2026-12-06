@@ -149,12 +149,13 @@ small{color:#94a3b8}
 </body>
 </html>
 """
-
 @app.route("/")
 def home():
+    global iniciado
+    if not iniciado:
+        iniciado = True
+        threading.Thread(target=ciclo_agentes, daemon=True).start()
     return render_template_string(HTML, e=estado)
-
-threading.Thread(target=ciclo_agentes, daemon=True).start()
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
