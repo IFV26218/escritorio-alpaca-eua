@@ -149,6 +149,7 @@ small{color:#94a3b8}
 </body>
 </html>
 """
+iniciado = False
 @app.route("/")
 def home():
     global iniciado
