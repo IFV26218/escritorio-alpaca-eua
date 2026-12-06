@@ -7,7 +7,7 @@ app = Flask(__name__)
 API_KEY = os.environ.get("ALPACA_KEY", "").strip()
 API_SECRET = os.environ.get("ALPACA_SECRET", "").strip()
 BASE_URL = "https://alpaca.markets"
-DATA_URL = "https://alpaca.markets"
+DATA_URL = "https://alpaca.markets" 
 
 HEADERS = {
     "APCA-API-KEY-ID": API_KEY,
